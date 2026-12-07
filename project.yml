@@ -28,6 +28,7 @@ targets:
         product: BubbleCore
       - package: BubbleCore
         product: BubbleUI
+      - target: WeatherBubblesMessages
     info:
       path: App/Info.plist
       properties:
@@ -37,6 +38,25 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.weatherbubbles.app
+  WeatherBubblesMessages:
+    type: app-extension.messages
+    platform: iOS
+    sources: [MessagesExtension]
+    dependencies:
+      - package: BubbleCore
+        product: BubbleCore
+      - package: BubbleCore
+        product: BubbleUI
+    info:
+      path: MessagesExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Weather Bubbles
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.message-payload-provider
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MessagesViewController
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.weatherbubbles.app.messages
 schemes:
   WeatherBubbles:
     build:
