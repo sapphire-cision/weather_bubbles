@@ -1,0 +1,17 @@
+# Xcode project, generated from project.yml by `xcodegen generate`
+*.xcodeproj/
+*.xcworkspace/
+
+# Xcode and SwiftPM build output
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcresult
+
+# Per-user Xcode state
+xcuserdata/
+*.xcuserstate
+
+# macOS
+.DS_Store
