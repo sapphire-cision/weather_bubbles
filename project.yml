@@ -57,8 +57,22 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.weatherbubbles.app.messages
+  WeatherBubblesUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: WeatherBubbles
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.weatherbubbles.uitests
+        TEST_TARGET_NAME: WeatherBubbles
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   WeatherBubbles:
     build:
       targets:
         WeatherBubbles: all
+    test:
+      targets:
+        - WeatherBubblesUITests
